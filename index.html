@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Primary Meta Tags -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Hangman Web Game" />
+    <meta name="author" content="Eslam Radwan" />
+    <meta name="theme-color" content="#0d6efd" />
+
+    <!-- Open Graph / Facebook / WhatsApp -->
+    <meta property="og:title" content="Hangman Game" />
+    <meta property="og:description" content="Hangman Web Game" />
+    <meta
+      property="og:image"
+      content="https://eslamradwan1.github.io/Hangman-Game/imgs/OG-Tag.png"
+    />
+    <meta
+      property="og:url"
+      content="https://eslamradwan1.github.io/Hangman-Game/"
+    />
+    <meta property="og:type" content="website" />
+
+    <!-- Icons -->
+    <link rel="icon" href="imgs/icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="imgs/icon.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="imgs/icon.png" />
+
+    <!-- Title -->
+    <title>Hangman Game</title>
+
+    <!-- Styles -->
+    <!-- <link rel="canonical" href=""> -->
+    <!-- Render all elements normally -->
+    <link rel="stylesheet" href="css/normalize.css" />
+    <!-- main CSS file -->
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="preload" href="css/styles.css" as="style" />
+    <!-- Font Awesome Library -->
+    <link rel="stylesheet" href="css/all.min.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="game-info">
+        <div class="game-name">Hangman</div>
+        <div class="category">Word From: <span></span></div>
+      </div>
+      <hr />
+      <div class="row">
+        <div class="hangman-draw">
+          <div class="the-draw">
+            <div class="the-stand"></div>
+            <div class="the-hang"></div>
+            <div class="the-rope"></div>
+            <div class="the-man">
+              <div class="head"></div>
+              <div class="body"></div>
+              <div class="hands"></div>
+              <div class="legs"></div>
+            </div>
+          </div>
+        </div>
+        <div class="letters"></div>
+      </div>
+      <hr />
+      <div class="letters-guess"></div>
+    </div>
+    <footer>Made With ❤︎⁠ By <span>Eslam Radwan</span></footer>
+    <audio id="success" src="audio/success.mp3" preload="auto"></audio>
+    <audio id="fail" src="audio/fail.wav" preload="auto"></audio>
+    <audio id="lose" src="audio/lose.mp3" preload="auto"></audio>
+    <script src="main.js"></script>
+  </body>
+</html>

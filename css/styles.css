@@ -1,0 +1,414 @@
+/* Start Global Rules */
+:root {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --border: #334155;
+
+  --primary: #8b5cf6;
+  --primary-hover: #7c3aed;
+
+  --success: #10b981;
+  --danger: #ef4444;
+
+  --text: #f8fafc;
+  --muted: #94a3b8;
+}
+* {
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font-family: Tahoma, Arial;
+  background-color: var(--bg);
+  color: white;
+}
+/* End Global Rules */
+.container {
+  position: relative;
+  margin: 20px auto;
+  width: 1000px;
+}
+.row {
+  display: flex;
+}
+hr {
+  border: 1px solid #eee;
+}
+.game-info {
+  display: flex;
+  align-items: center;
+  padding-bottom: 10px;
+}
+.game-info .game-name {
+  flex: 1;
+  translate: 30px;
+  font-weight: bold;
+}
+.game-info .category {
+  flex: 1;
+  text-align: right;
+  translate: -20px;
+}
+.game-info .category span {
+  text-transform: capitalize;
+  color: var(--danger);
+  font-weight: bold;
+}
+.hangman-draw {
+  flex: 1;
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  padding: 20px;
+  height: 324px;
+}
+.hangman-draw .the-draw {
+  width: 60px;
+  height: 280px;
+  border-bottom: 4px solid var(--text);
+  position: relative;
+  margin: auto;
+  left: -60px;
+}
+.hangman-draw .the-draw .the-stand {
+  width: 4px;
+  height: 100%;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--text);
+  display: none;
+}
+.hangman-draw .the-draw .the-hang {
+  display: none;
+}
+.hangman-draw .the-draw .the-hang::before {
+  content: "";
+  width: 100px;
+  height: 4px;
+  position: absolute;
+  left: 30px;
+  top: 15px;
+  background-color: var(--text);
+}
+.hangman-draw .the-draw .the-hang::after {
+  content: "";
+  width: 4px;
+  height: 30px;
+  position: absolute;
+  left: 130px;
+  top: 15px;
+  background-color: var(--text);
+}
+.hangman-draw .the-draw .the-rope {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  position: absolute;
+  left: 95px;
+  top: 45px;
+  border: 4px dashed var(--text);
+  display: none;
+}
+.hangman-draw .the-draw .the-man .head {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 4px solid var(--text);
+  position: absolute;
+  left: 105px;
+  top: 55px;
+  display: none;
+}
+.hangman-draw .the-draw .the-man .body {
+  width: 4px;
+  height: 110px;
+  position: absolute;
+  left: 130px;
+  top: 102px;
+  background-color: var(--text);
+  display: none;
+}
+.hangman-draw .the-draw .the-man .hands {
+  display: none;
+}
+.hangman-draw .the-draw .the-man .hands::before,
+.hangman-draw .the-draw .the-man .hands::after {
+  content: "";
+  width: 50px;
+  height: 4px;
+  position: absolute;
+  top: 140px;
+  background-color: var(--text);
+}
+.hangman-draw .the-draw .the-man .hands::before {
+  left: 85px;
+  transform: rotate(30deg);
+}
+.hangman-draw .the-draw .the-man .hands::after {
+  left: 130px;
+  transform: rotate(-30deg);
+}
+.hangman-draw .the-draw .the-man .legs {
+  display: none;
+}
+.hangman-draw .the-draw .the-man .legs::before,
+.hangman-draw .the-draw .the-man .legs::after {
+  content: "";
+  width: 50px;
+  height: 4px;
+  position: absolute;
+  background-color: var(--text);
+  top: 220px;
+}
+.hangman-draw .the-draw .the-man .legs::before {
+  left: 85px;
+  transform: rotate(-30deg);
+}
+.hangman-draw .the-draw .the-man .legs::after {
+  left: 130px;
+  transform: rotate(30deg);
+}
+.hangman-draw.wrong-1 .the-stand {
+  display: block;
+}
+.hangman-draw.wrong-2 .the-hang {
+  display: block;
+}
+.hangman-draw.wrong-3 .the-rope {
+  display: block;
+}
+.hangman-draw.wrong-4 .the-man .head {
+  display: block;
+}
+.hangman-draw.wrong-5 .the-man .body {
+  display: block;
+}
+.hangman-draw.wrong-6 .the-man .hands {
+  display: block;
+}
+.hangman-draw.wrong-7 .the-man .legs {
+  display: block;
+}
+.letters {
+  flex: 1;
+  padding: 20px;
+  text-align: center;
+}
+.letters.finished {
+  pointer-events: none;
+}
+.letters .letter-box {
+  width: 55px;
+  height: 55px;
+  line-height: 55px;
+  display: inline-block;
+  background-color: var(--primary);
+  border-radius: 6px;
+  color: white;
+  margin-right: 10px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.letters .letter-box:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px);
+}
+.letters .letter-box.clicked {
+  background-color: var(--muted);
+  opacity: 0.6;
+  pointer-events: none;
+}
+.letters .letter-box.correct {
+  background-color: var(--success);
+}
+.letters .letter-box.wrong {
+  background-color: var(--danger);
+}
+.letters-guess {
+  margin: 10px auto;
+  background-color: var(--muted);
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 104px;
+}
+.letters-guess span {
+  width: 60px;
+  height: 60px;
+  font-size: 24px;
+  font-weight: bold;
+  margin-right: 10px;
+  text-align: center;
+  line-height: 60px;
+  text-transform: uppercase;
+  background-color: var(--card);
+  border: 2px solid var(--border);
+  color: white;
+  transition: 0.3s;
+}
+.letters-guess span.with-space {
+  background: none;
+  border: none;
+  position: relative;
+}
+.letters-guess span.with-space::before {
+  content: "";
+  width: 20px;
+  height: 4px;
+  background-color: black;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.popup {
+  width: 80%;
+  padding: 30px;
+  font-size: 40px;
+  text-align: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 17px;
+  animation: pop-show 0.4s linear;
+}
+.popup i {
+  width: 80px;
+  height: 80px;
+  line-height: 80px;
+  border-radius: 50%;
+  margin-bottom: 10px;
+}
+.popup > p {
+  font-size: 20px;
+  margin-top: 20px;
+  margin-bottom: -10px;
+}
+.popup > .letters span {
+  display: inline-block;
+  margin-right: 10px;
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+  font-size: 25px;
+  font-weight: bold;
+  text-transform: uppercase;
+  border-radius: 7px;
+  margin-bottom: 20px;
+}
+.popup > button {
+  border: none;
+  color: white;
+  padding: 10px 45px;
+  border-radius: 7px;
+  font-size: 25px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.popup.win {
+  background: linear-gradient(135deg, #0f2d248e, #12372a);
+  border: 2px solid #22c55e;
+}
+.popup.win i {
+  color: #22c55e;
+  border: 4px solid #22c55e;
+  box-shadow: 0 0 30px rgba(34, 197, 94, 0.3);
+}
+.popup.win h2 {
+  color: #22c55e;
+}
+.popup.win > .letters span {
+  background-color: #22c55e;
+}
+.popup.win > button {
+  background-color: #22c55e;
+  box-shadow: 0 0 30px rgba(34, 197, 94, 0.3);
+}
+.popup.win > button:hover {
+  background: #16a34a;
+}
+.popup.lose {
+  background: linear-gradient(135deg, #41231688, #371212);
+  border: 2px solid #ef4444;
+}
+.popup.lose i {
+  color: #ef4444;
+  border: 4px solid #ef4444;
+  box-shadow: 0 0 30px rgba(197, 116, 34, 0.3);
+  line-height: 75px;
+}
+.popup.lose i::before {
+  content: "\e417";
+  font-family: "Font Awesome 7 Pro";
+}
+.popup.lose h2 {
+  color: #ef4444;
+  font-size: 40px;
+}
+.popup.lose > .letters span {
+  background-color: #dc2626;
+}
+.popup.lose > button {
+  background-color: #ef4444;
+  box-shadow: 0 0 30px rgba(197, 116, 34, 0.3);
+}
+.popup.lose > button:hover {
+  background: #a31616;
+}
+footer {
+  position: fixed;
+  bottom: 0px;
+  background-color: #020617;
+  color: #cbd5e1;
+  padding: 20px;
+  border-top: 1px solid #334155;
+  text-align: center;
+  width: 100%;
+}
+footer span {
+  color: #8b5cf6;
+  font-weight: bold;
+}
+@keyframes pop-show {
+  from {
+    opacity: 0.2;
+    margin-top: 20px;
+  }
+  to {
+    opacity: 1;
+    margin-top: 0;
+  }
+}
+@media (max-width: 1020px) {
+  .container {
+    width: fit-content;
+  }
+  .row {
+    flex-direction: column;
+  }
+  .letters-guess {
+    flex-wrap: wrap;
+  }
+  .letters-guess span {
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    font-size: 20px;
+    margin-bottom: 10px;
+  }
+  footer {
+    position: relative;
+  }
+}
